@@ -1,0 +1,70 @@
+name: campus_cart
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # ✅ Compatible Firebase versions for Flutter 3.41.4 / Dart 3.11
+  firebase_core: ^3.15.2
+  firebase_auth: ^5.7.0
+  cloud_firestore: ^5.4.0
+  google_sign_in: ^7.2.0
+  font_awesome_flutter: ^10.8.0
+  http: ^1.2.2
+
+  # Image picker for camera and gallery
+  image_picker: ^1.0.0
+  url_launcher: ^6.3.0
+  share_plus: ^10.0.2
+  speech_to_text: ^7.0.0
+  flutter_dotenv: ^6.0.1
+  encrypt: ^5.0.3
+  google_mobile_ads: ^5.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.3
+  flutter_native_splash: ^2.4.6
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/branding/uet_logo.png
+  min_sdk_android: 21
+  web:
+    generate: true
+    image_path: assets/branding/uet_logo.png
+    background_color: "#F5F3EC"
+    theme_color: "#0D1B4C"
+  windows:
+    generate: true
+    image_path: assets/branding/uet_logo.png
+    icon_size: 48
+  macos:
+    generate: true
+    image_path: assets/branding/uet_logo.png
+
+flutter_native_splash:
+  color: "#F5F3EC"
+  image: assets/branding/uet_logo.png
+  android_12:
+    color: "#F5F3EC"
+    image: assets/branding/uet_logo.png
+  web: true
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/branding/
+    - .env
