@@ -461,7 +461,7 @@ class _ItemExchangeFormScreenState extends State<ItemExchangeFormScreen> {
           'What you Offer',
           style: TextStyle(
             color: AppColors.textPrimary,
-            fontSize: 22,
+            fontSize: 18,
             fontWeight: FontWeight.w800,
           ),
         ),
@@ -535,7 +535,7 @@ class _ItemExchangeFormScreenState extends State<ItemExchangeFormScreen> {
           'What you Need',
           style: TextStyle(
             color: AppColors.textPrimary,
-            fontSize: 22,
+            fontSize: 18,
             fontWeight: FontWeight.w800,
           ),
         ),

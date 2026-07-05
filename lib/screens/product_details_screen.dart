@@ -16,6 +16,7 @@ import '../utils/app_colors.dart';
 import '../utils/responsive.dart';
 import '../widgets/admob_banner_widget.dart';
 import '../widgets/campus_page_app_bar.dart';
+import '../services/firestore_service.dart';
 
 class ProductDetailsScreen extends StatefulWidget {
   final ProductModel product;
@@ -330,6 +331,34 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
         return;
       }
 
+      final firestoreService = FirestoreService();
+
+      // ✅ CRITICAL: Use createOrGetChatThread with product ID
+      // This creates UNIQUE thread per product
+      final threadId = await firestoreService.createOrGetChatThread(
+        productId: product.id,
+        buyerId: currentUser.uid,
+        sellerId: widget.product.sellerId,
+        productTitle: product.title,
+        buyerName: currentUser.displayName ??
+            'User', // Buyer ka name (Abdullah agar Abdullah hai)
+        sellerName: sellerName, // Seller ka name (jis se chat ho rahi hai)
+      );
+
+      // ✅ Send auto-message ONLY to this specific seller
+      final autoMessage =
+          "📱 Started WhatsApp chat about '${product.title}'. Is this item available?";
+
+      await firestoreService.sendChatMessage(
+        threadId: threadId,
+        senderId: currentUser.uid,
+        receiverId: widget.product.sellerId, // ✅ This is correct seller
+        senderName: currentUser.displayName ?? 'User',
+        text: autoMessage,
+        imageUrls: [],
+      );
+
+      // ✅ Open WhatsApp
       final files = await _prepareWhatsappImageFiles(product: product);
       if (files.isNotEmpty) {
         final message = _buildWhatsappMessage(product: product);
@@ -363,7 +392,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not open chat: $e')),
+        SnackBar(content: Text('Error: $e')),
       );
     } finally {
       if (mounted) {
@@ -509,7 +538,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             color: AppColors.textPrimary,
-                            fontSize: 24,
+                            fontSize: 18,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
@@ -518,7 +547,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                           '${product.category} • ${product.condition}',
                           style: const TextStyle(
                             color: AppColors.textSecondary,
-                            fontSize: 13,
+                            fontSize: 12,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -527,7 +556,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                           'Rs. ${currentPrice.toStringAsFixed(0)}',
                           style: const TextStyle(
                             color: AppColors.textPrimary,
-                            fontSize: 22,
+                            fontSize: 20,
                             fontWeight: FontWeight.w800,
                             height: 1,
                           ),

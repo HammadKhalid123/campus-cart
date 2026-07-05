@@ -181,7 +181,7 @@ class _NotificationTile extends StatelessWidget {
                       notification.body,
                       style: const TextStyle(
                         color: AppColors.textSecondary,
-                        fontSize: 13,
+                        fontSize: 12,
                         height: 1.3,
                         fontWeight: FontWeight.w500,
                       ),
@@ -191,7 +191,7 @@ class _NotificationTile extends StatelessWidget {
                       _formatTime(notification.createdAt),
                       style: const TextStyle(
                         color: AppColors.textSecondary,
-                        fontSize: 11,
+                        fontSize: 12,
                         fontWeight: FontWeight.w600,
                       ),
                     ),

@@ -427,7 +427,7 @@ class _AuthScreenState extends State<AuthScreen> {
           _isSignInMode ? AppStrings.welcomeBack : AppStrings.verifyCampusAccount,
           style: const TextStyle(
             color: AppColors.textPrimary,
-            fontSize: 24,
+            fontSize: 18,
             fontWeight: FontWeight.w800,
           ),
           textAlign: TextAlign.center,
@@ -840,7 +840,7 @@ class _EmailSentScreenState extends State<EmailSentScreen> {
                   const Text(
                     AppStrings.verificationEmailSent,
                     style: TextStyle(
-                      fontSize: 22,
+                      fontSize: 18,
                       fontWeight: FontWeight.w700,
                       color: AppColors.textPrimary,
                     ),
@@ -871,7 +871,7 @@ class _EmailSentScreenState extends State<EmailSentScreen> {
                       AppStrings.verificationFooter,
                       style: TextStyle(
                         color: AppColors.textSecondary,
-                        fontSize: 13,
+                        fontSize: 12,
                         height: 1.4,
                       ),
                       textAlign: TextAlign.center,
@@ -900,7 +900,7 @@ class _EmailSentScreenState extends State<EmailSentScreen> {
                         _isResending ? AppStrings.sending : AppStrings.resendEmail,
                         style: const TextStyle(
                           color: AppColors.textPrimary,
-                          fontSize: 16,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600,
                         ),
                       ),

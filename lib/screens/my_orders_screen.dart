@@ -130,7 +130,7 @@ class _OrderCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: AppColors.textPrimary,
-                    fontSize: 16,
+                    fontSize: 18,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -148,7 +148,7 @@ class _OrderCard extends StatelessWidget {
             'Order ID: $orderId',
             style: const TextStyle(
               color: AppColors.textSecondary,
-              fontSize: 12,
+                fontSize: 12,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -186,7 +186,7 @@ class _OrderCard extends StatelessWidget {
                   style: TextStyle(
                     color: AppColors.textSecondary,
                     fontWeight: FontWeight.w700,
-                    fontSize: 13,
+                    fontSize: 12,
                   ),
                 ),
                 const Spacer(),
@@ -195,7 +195,7 @@ class _OrderCard extends StatelessWidget {
                   style: const TextStyle(
                     color: AppColors.textPrimary,
                     fontWeight: FontWeight.w800,
-                    fontSize: 15,
+                    fontSize: 14,
                   ),
                 ),
               ],
@@ -375,7 +375,7 @@ class _EmptyState extends StatelessWidget {
               style: const TextStyle(
                 color: AppColors.textPrimary,
                 fontWeight: FontWeight.w800,
-                fontSize: 17,
+                fontSize: 18,
               ),
             ),
             const SizedBox(height: 6),
@@ -385,7 +385,7 @@ class _EmptyState extends StatelessWidget {
               style: const TextStyle(
                 color: AppColors.textSecondary,
                 fontWeight: FontWeight.w600,
-                fontSize: 13,
+                fontSize: 12,
                 height: 1.35,
               ),
             ),

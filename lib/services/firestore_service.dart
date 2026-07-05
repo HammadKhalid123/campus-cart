@@ -3,6 +3,7 @@ import '../models/app_notification_model.dart';
 import '../models/product_model.dart';
 import '../models/rental_request_model.dart';
 import '../models/exchange_request_model.dart';
+import 'product_processing_service.dart';
 import '../utils/app_constants.dart';
 
 class FirestoreService {
@@ -144,14 +145,14 @@ class FirestoreService {
           .orderBy('createdAt', descending: true)
           .get();
 
-      final results = snapshot.docs
+      final products = snapshot.docs
           .map((doc) => ProductModel.fromJson(doc.data()))
-          .where((product) =>
-              product.title.toLowerCase().contains(query.toLowerCase()) ||
-              product.description.toLowerCase().contains(query.toLowerCase()))
           .toList();
 
-      return results;
+      return ProductProcessingService.filterByQuery(
+        products: products,
+        query: query,
+      );
     } catch (e) {
       throw Exception('Failed to search products: $e');
     }
@@ -269,7 +270,8 @@ class FirestoreService {
   }) async {
     try {
       final now = DateTime.now().toIso8601String();
-      final requestRef = _firestore.collection('rental_requests').doc(requestId);
+      final requestRef =
+          _firestore.collection('rental_requests').doc(requestId);
 
       await _firestore.runTransaction((transaction) async {
         final requestSnapshot = await transaction.get(requestRef);
@@ -895,6 +897,64 @@ class FirestoreService {
     }
   }
 
+  // Ye ma ne new bnaya ha
+  // ✅ YEH NAYA FUNCTION ADD KARO (kisi existing function ko mat hatao)
+Future<String> createOrGetChatThread({
+  required String productId,
+  required String buyerId,
+  required String sellerId,
+  required String productTitle,
+  required String buyerName,    // Current user ka name
+  required String sellerName,   // Jis se chat ho rahi hai us ka name
+}) async {
+  try {
+    final threadId = '${buyerId}_${sellerId}_$productId';
+    
+    final threadRef = _firestore
+        .collection(AppConstants.chatThreadsCollection)
+        .doc(threadId);
+    
+    final threadDoc = await threadRef.get();
+    
+    if (threadDoc.exists) {
+      // ✅ Update names agar change hue hain
+      await threadRef.update({
+        'participantNames.$buyerId': buyerName,
+        'participantNames.$sellerId': sellerName,
+      });
+      return threadId;
+    }
+    
+    final now = DateTime.now().toIso8601String();
+    
+    final threadData = {
+      'id': threadId,
+      'participants': [buyerId, sellerId],
+      'participantNames': {
+        buyerId: buyerName,   // Jo current user hai
+        sellerId: sellerName,  // Jis se chat ho rahi hai (ye seller hai)
+      },
+      'productId': productId,
+      'productTitle': productTitle,
+      'lastMessage': '',
+      'lastMessageAt': now,
+      'lastSenderId': null,
+      'createdAt': now,
+      'updatedAt': now,
+      'unreadCountBy': {
+        buyerId: 0,
+        sellerId: 0,
+      },
+    };
+    
+    await threadRef.set(threadData);
+    
+    return threadId;
+    
+  } catch (e) {
+    throw Exception('Failed to create chat thread: $e');
+  }
+}
   // ==================== EXCHANGE ====================
 
   Future<String> createExchangeRequest({

@@ -628,7 +628,7 @@ class _ProductCard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   color: AppColors.textPrimary,
-                  fontSize: 13,
+                  fontSize: 12,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -639,7 +639,7 @@ class _ProductCard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   color: AppColors.textSecondary,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -651,7 +651,7 @@ class _ProductCard extends StatelessWidget {
                       'Rs. ${product.price?.toStringAsFixed(0) ?? '0'}',
                       style: const TextStyle(
                         color: AppColors.textPrimary,
-                        fontSize: 13,
+                        fontSize: 12,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
@@ -678,7 +678,7 @@ class _ProductCard extends StatelessWidget {
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             color: AppColors.textSecondary,
-                            fontSize: 9,
+                            fontSize: 11,
                             fontWeight: FontWeight.w600,
                           ),
                         ),

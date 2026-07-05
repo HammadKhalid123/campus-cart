@@ -324,7 +324,7 @@ class _ChatsScreenState extends State<ChatsScreen> {
                                                     color:
                                                         AppColors.textPrimary,
                                                     fontWeight: FontWeight.w700,
-                                                    fontSize: 15,
+                                                      fontSize: 14,
                                                   ),
                                                 ),
                                                 if (productTitle
@@ -358,7 +358,7 @@ class _ChatsScreenState extends State<ChatsScreen> {
                                                     color:
                                                         AppColors.textSecondary,
                                                     fontWeight: FontWeight.w500,
-                                                    fontSize: 13,
+                                                    fontSize: 12,
                                                   ),
                                                 ),
                                               ],
@@ -374,7 +374,7 @@ class _ChatsScreenState extends State<ChatsScreen> {
                                                 style: const TextStyle(
                                                   color:
                                                       AppColors.textSecondary,
-                                                  fontSize: 11,
+                                                  fontSize: 12,
                                                   fontWeight: FontWeight.w600,
                                                 ),
                                               ),
@@ -401,7 +401,7 @@ class _ChatsScreenState extends State<ChatsScreen> {
                                                             .toString(),
                                                     style: const TextStyle(
                                                       color: Colors.white,
-                                                      fontSize: 10,
+                                                      fontSize: 11,
                                                       fontWeight:
                                                           FontWeight.w700,
                                                     ),

@@ -86,7 +86,7 @@ class PostConfirmationScreen extends StatelessWidget {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: AppColors.textPrimary,
-                            fontSize: 21,
+                            fontSize: 18,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
@@ -96,7 +96,7 @@ class PostConfirmationScreen extends StatelessWidget {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: AppColors.textSecondary,
-                            fontSize: 13,
+                            fontSize: 12,
                             height: 1.35,
                           ),
                         ),
@@ -122,7 +122,7 @@ class PostConfirmationScreen extends StatelessWidget {
                             'You will be notified when someone sends a buy request for this item.',
                             style: TextStyle(
                               color: AppColors.textSecondary,
-                              fontSize: 11,
+                              fontSize: 12,
                             ),
                           ),
                         ),

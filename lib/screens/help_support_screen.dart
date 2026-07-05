@@ -135,7 +135,7 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                 const SizedBox(height: 14),
                 const SectionLabel(
                   text: AppStrings.contactSupport,
-                  fontSize: 17,
+                  fontSize: 18,
                   fontWeight: FontWeight.w700,
                 ),
                 const SizedBox(height: 10),
@@ -214,7 +214,7 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
           subtitle,
           style: const TextStyle(
             color: AppColors.textSecondary,
-            fontSize: 13,
+            fontSize: 12,
             fontWeight: FontWeight.w500,
           ),
         ),

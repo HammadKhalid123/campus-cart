@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import 'app_logger.dart';
 import '../utils/app_constants.dart';
 
 class StorageService {
@@ -113,7 +114,7 @@ class StorageService {
     final preset = AppConstants.cloudinaryUploadPreset.trim();
 
     if (cloudName.isEmpty || preset.isEmpty) {
-      throw Exception('Cloudinary settings missing in AppConstants.');
+      throw Exception('Cloudinary settings missing. Configure .env values.');
     }
 
     final extension = _extensionOf(file.path);
@@ -136,6 +137,7 @@ class StorageService {
 
     if (response.statusCode < 200 || response.statusCode >= 300) {
       final cloudinaryError = data['error']?['message'] ?? 'Unknown error';
+      AppLogger.error('Cloudinary upload failed', cloudinaryError);
       throw Exception(
         'Cloudinary upload failed (cloud: $cloudName, preset: $preset): $cloudinaryError',
       );

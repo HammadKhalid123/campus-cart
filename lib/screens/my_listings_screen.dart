@@ -161,51 +161,57 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
     var undoRequested = false;
 
     ScaffoldMessenger.of(context).clearSnackBars();
-    final closeReason = await ScaffoldMessenger.of(context).showSnackBar(
+    final snackBarController = ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('"${product.title}" removed'),
         backgroundColor: AppColors.primary,
-        duration: const Duration(seconds: 4),
+        duration: const Duration(seconds: 2),
         action: SnackBarAction(
           label: 'UNDO',
           textColor: AppColors.onPrimary,
           onPressed: () {
             undoRequested = true;
+            ScaffoldMessenger.of(context).hideCurrentSnackBar();
           },
         ),
       ),
-    ).closed;
+    );
 
-    if (!mounted) return;
+    snackBarController.closed.then((closeReason) async {
+      if (undoRequested || closeReason == SnackBarClosedReason.action) {
+        if (mounted) {
+          setState(() {
+            _products.insert(removeIndex, product);
+          });
+        }
+        return;
+      }
 
-    if (undoRequested || closeReason == SnackBarClosedReason.action) {
-      setState(() {
-        _products.insert(removeIndex, product);
-      });
-      return;
-    }
-
-    try {
-      await _firestoreService.deleteProduct(productId: product.id);
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Listing deleted successfully'),
-          backgroundColor: AppColors.primary,
-        ),
-      );
-    } catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _products.insert(removeIndex, product);
-      });
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(e.toString().replaceAll('Exception: ', '')),
-          backgroundColor: Colors.red,
-        ),
-      );
-    }
+      try {
+        await _firestoreService.deleteProduct(productId: product.id);
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Listing deleted successfully'),
+              backgroundColor: AppColors.primary,
+              duration: Duration(seconds: 2),
+            ),
+          );
+        }
+      } catch (e) {
+        if (mounted) {
+          setState(() {
+            _products.insert(removeIndex, product);
+          });
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(e.toString().replaceAll('Exception: ', '')),
+              backgroundColor: Colors.red,
+            ),
+          );
+        }
+      }
+    });
   }
 
   Future<void> _editListing(ProductModel product) async {
@@ -749,7 +755,7 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
                                       '${product.category} • ${_listingTypeLabel(product.listingType)}',
                                       style: const TextStyle(
                                         color: AppColors.textSecondary,
-                                        fontSize: 13,
+                                        fontSize: 12,
                                         fontWeight: FontWeight.w600,
                                       ),
                                     ),
@@ -758,7 +764,7 @@ class _MyListingsScreenState extends State<MyListingsScreen> {
                                       _priceLabel(product),
                                       style: const TextStyle(
                                         color: AppColors.textPrimary,
-                                        fontSize: 15,
+                                        fontSize: 14,
                                         fontWeight: FontWeight.w700,
                                       ),
                                     ),

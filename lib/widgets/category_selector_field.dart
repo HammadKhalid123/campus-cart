@@ -29,16 +29,17 @@ class CategorySelectorField extends StatelessWidget {
     final selected = await showModalBottomSheet<String>(
       context: context,
       builder: (context) {
+        final textTheme = Theme.of(context).textTheme;
+
         return SafeArea(
           child: ListView(
             shrinkWrap: true,
             padding: const EdgeInsets.all(16),
             children: [
-              const Text(
+              Text(
                 AppStrings.selectCategory,
-                style: TextStyle(
+                style: textTheme.titleMedium?.copyWith(
                   color: AppColors.textPrimary,
-                  fontSize: 18,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -98,12 +99,11 @@ class CategorySelectorField extends StatelessWidget {
                     selectedCategory ?? hintText,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: selectedCategory != null
-                          ? AppColors.textPrimary
-                          : AppColors.textSecondary,
-                      fontSize: 14,
-                    ),
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: selectedCategory != null
+                              ? AppColors.textPrimary
+                              : AppColors.textSecondary,
+                        ),
                   ),
                 ),
                 const Icon(

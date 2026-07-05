@@ -1,5 +1,7 @@
 // App-wide constants for the Campus Cart application
 
+import 'dart:io';
+
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class AppConstants {
@@ -14,9 +16,10 @@ class AppConstants {
   static const String iosBundleId = 'com.example.campusCart';
 
   // Cloudinary (unsigned upload)
-  // Update cloudinaryCloudName if your Cloudinary cloud name is different.
-  static const String cloudinaryCloudName = 'dk912kvz9';
-  static const String cloudinaryUploadPreset = 'campuscart_upload';
+  static String get cloudinaryCloudName =>
+      dotenv.env['CLOUDINARY_CLOUD_NAME'] ?? '';
+  static String get cloudinaryUploadPreset =>
+      dotenv.env['CLOUDINARY_UPLOAD_PRESET'] ?? '';
 
   // AI configuration (loaded from .env)
   static String get geminiApiKey =>
@@ -25,8 +28,6 @@ class AppConstants {
       dotenv.env['GOOGLE_SERVER_CLIENT_ID'] ?? '';
   static String get passwordEncryptionKey =>
       dotenv.env['PASSWORD_ENCRYPTION_KEY'] ?? '';
-
-  // EmailJS configuration (loaded from .env)
   static String get emailJsServiceId =>
       dotenv.env['EMAILJS_SERVICE_ID'] ?? '';
   static String get emailJsTemplateId =>
@@ -35,6 +36,18 @@ class AppConstants {
       dotenv.env['EMAILJS_PUBLIC_KEY'] ?? '';
   static String get emailJsPrivateKey =>
       dotenv.env['EMAILJS_PRIVATE_KEY'] ?? '';
+  static String get admobInterstitialAdUnitId {
+    final envId = dotenv.env['ADMOB_INTERSTITIAL_AD_UNIT_ID'];
+    if (envId != null && envId.isNotEmpty) {
+      return envId;
+    }
+    if (Platform.isIOS) {
+      return 'ca-app-pub-3940256099942544/4411468910'; // iOS Interstitial Test ID
+    }
+    return 'ca-app-pub-3940256099942544/1033173712'; // Android Interstitial Test ID
+  }
+
+  // EmailJS configuration (loaded from .env)
   static const String geminiModel = 'gemini-2.5-flash';
 
   // Product categories

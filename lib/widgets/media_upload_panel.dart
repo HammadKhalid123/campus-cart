@@ -55,10 +55,10 @@ class MediaUploadPanel extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(
                       emptyHint,
-                      style: const TextStyle(
-                        color: AppColors.textSecondary,
-                        fontWeight: FontWeight.w600,
-                      ),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: AppColors.textSecondary,
+                            fontWeight: FontWeight.w600,
+                          ),
                     ),
                   ],
                 )
@@ -120,10 +120,10 @@ class MediaUploadPanel extends StatelessWidget {
                 Expanded(
                   child: Text(
                     videoInfoText,
-                    style: const TextStyle(
-                      color: AppColors.textPrimary,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: AppColors.textPrimary,
+                          fontWeight: FontWeight.w600,
+                        ),
                   ),
                 ),
                 if (onRemoveVideo != null)
@@ -176,10 +176,9 @@ class MediaUploadPanel extends StatelessWidget {
             padding: const EdgeInsets.only(top: 8),
             child: Text(
               imageCounterText!,
-              style: const TextStyle(
-                color: AppColors.textSecondary,
-                fontSize: 11,
-              ),
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
             ),
           ),
       ],

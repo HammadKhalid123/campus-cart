@@ -47,7 +47,68 @@ class AppTheme {
         labelStyle: TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
         unselectedLabelStyle: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
       ),
-      textTheme: base.textTheme.apply(
+      textTheme: base.textTheme.copyWith(
+        displayLarge: const TextStyle(
+          fontSize: 24,
+          fontWeight: FontWeight.w800,
+        ),
+        displayMedium: const TextStyle(
+          fontSize: 22,
+          fontWeight: FontWeight.w800,
+        ),
+        displaySmall: const TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+        ),
+        headlineLarge: const TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
+        ),
+        headlineMedium: const TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w700,
+        ),
+        headlineSmall: const TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w700,
+        ),
+        titleLarge: const TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
+        ),
+        titleMedium: const TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+        ),
+        titleSmall: const TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
+        ),
+        bodyLarge: const TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w400,
+        ),
+        bodyMedium: const TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w400,
+        ),
+        bodySmall: const TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w400,
+        ),
+        labelLarge: const TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+        ),
+        labelMedium: const TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+        ),
+        labelSmall: const TextStyle(
+          fontSize: 11,
+          fontWeight: FontWeight.w600,
+        ),
+      ).apply(
         bodyColor: AppColors.textPrimary,
         displayColor: AppColors.textPrimary,
       ),
@@ -78,7 +139,7 @@ class AppTheme {
           foregroundColor: AppColors.onPrimary,
           disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.45),
           disabledForegroundColor: AppColors.onPrimary.withValues(alpha: 0.8),
-          textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+          textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
           shape: const RoundedRectangleBorder(
             borderRadius: UiMetrics.smallBorderRadius,
           ),

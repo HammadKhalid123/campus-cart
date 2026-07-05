@@ -828,7 +828,7 @@ class _ExchangeRequestListCardState extends State<_ExchangeRequestListCard> {
             widget.request.itemWantedTitle,
             style: const TextStyle(
               color: AppColors.textPrimary,
-              fontSize: 15,
+                fontSize: 14,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -839,7 +839,7 @@ class _ExchangeRequestListCardState extends State<_ExchangeRequestListCard> {
                 : 'From: ${widget.request.initiatorName}',
             style: const TextStyle(
               color: AppColors.textSecondary,
-              fontSize: 12,
+                              fontSize: 14,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -921,7 +921,7 @@ class _ExchangeRequestListCardState extends State<_ExchangeRequestListCard> {
                 '${widget.request.createdAt.day.toString().padLeft(2, '0')}/${widget.request.createdAt.month.toString().padLeft(2, '0')}/${widget.request.createdAt.year}',
                 style: const TextStyle(
                   color: AppColors.textSecondary,
-                  fontSize: 11,
+                        fontSize: 12,
                 ),
               ),
             ],
@@ -1192,7 +1192,7 @@ class _ExchangeCardState extends State<_ExchangeCard> {
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             color: AppColors.textPrimary,
-                            fontSize: 18,
+                            fontSize: 12,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
@@ -1203,7 +1203,7 @@ class _ExchangeCardState extends State<_ExchangeCard> {
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             color: AppColors.textSecondary,
-                            fontSize: 14,
+                            fontSize: 11,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -1279,7 +1279,7 @@ class _ExchangeCardState extends State<_ExchangeCard> {
                             'Propose Exchange',
                             style: TextStyle(
                               fontWeight: FontWeight.w800,
-                              fontSize: 15,
+                              fontSize: 14,
                             ),
                           ),
                   ),
@@ -1385,7 +1385,7 @@ class _ExchangeProductDetailScreen extends StatelessWidget {
             item.title,
             style: const TextStyle(
               color: AppColors.textPrimary,
-              fontSize: 19,
+              fontSize: 18,
               fontWeight: FontWeight.w800,
             ),
           ),

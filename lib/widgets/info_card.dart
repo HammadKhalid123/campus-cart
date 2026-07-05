@@ -10,6 +10,8 @@ class InfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return Container(
       padding: UiMetrics.cardPadding,
       decoration: UiMetrics.cardDecoration(color: AppColors.infoBox),
@@ -22,13 +24,18 @@ class InfoCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+                Text(
+                  title,
+                  style: textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
                 const SizedBox(height: 6),
                 Text(
                   subtitle,
-                  style: const TextStyle(
+                  style: textTheme.bodySmall?.copyWith(
                     color: AppColors.textSecondary,
-                    fontSize: 13,
                   ),
                 ),
               ],

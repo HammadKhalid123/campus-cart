@@ -36,6 +36,8 @@ class CampusPageAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return AppBar(
       backgroundColor: backgroundColor,
       surfaceTintColor: Colors.transparent,
@@ -69,9 +71,8 @@ class CampusPageAppBar extends StatelessWidget implements PreferredSizeWidget {
               title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
+              style: textTheme.titleLarge?.copyWith(
                 color: AppColors.textPrimary,
-                fontSize: 18,
                 fontWeight: FontWeight.w700,
                 height: 1.1,
               ),
@@ -103,6 +104,7 @@ class _NotificationIconAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
     final userId = CampusPageAppBar._authService.currentUser?.uid;
 
     if (userId == null) {
@@ -144,9 +146,8 @@ class _NotificationIconAction extends StatelessWidget {
                     child: Text(
                       unread > 99 ? '99+' : unread.toString(),
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: textTheme.labelSmall?.copyWith(
                         color: Colors.white,
-                        fontSize: 10,
                         fontWeight: FontWeight.w700,
                       ),
                     ),

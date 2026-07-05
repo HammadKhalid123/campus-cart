@@ -302,8 +302,6 @@ class _SellerInformationScreenState extends State<SellerInformationScreen> {
 
     final screenContext = context;
     final sellerName = _nameController.text.trim();
-    final sellerHostel = _hostelController.text.trim();
-    final sellerCourse = _selectedCourse ?? '';
     final sellerYear = _selectedYear ?? '';
     final sellerPhone = _whatsAppController.text.trim();
     final usageText = widget.draft.usagePeriod.isEmpty
@@ -398,7 +396,7 @@ class _SellerInformationScreenState extends State<SellerInformationScreen> {
                                       '${widget.draft.mediaFiles.length} media',
                                       style: const TextStyle(
                                         color: AppColors.textPrimary,
-                                        fontSize: 11,
+                                        fontSize: 12,
                                         fontWeight: FontWeight.w600,
                                       ),
                                     ),
@@ -452,7 +450,7 @@ class _SellerInformationScreenState extends State<SellerInformationScreen> {
                           widget.draft.itemName,
                           style: const TextStyle(
                             color: AppColors.textPrimary,
-                            fontSize: 18,
+                            fontSize: 16,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
@@ -473,7 +471,7 @@ class _SellerInformationScreenState extends State<SellerInformationScreen> {
                               'Rs. ${widget.draft.sellingPrice}',
                               style: const TextStyle(
                                 color: AppColors.textPrimary,
-                                fontSize: 20,
+                                fontSize: 18,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
@@ -496,6 +494,7 @@ class _SellerInformationScreenState extends State<SellerInformationScreen> {
                           'Description',
                           style: TextStyle(
                             color: AppColors.textPrimary,
+                            fontSize: 14,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -514,14 +513,13 @@ class _SellerInformationScreenState extends State<SellerInformationScreen> {
                           'Seller Information',
                           style: TextStyle(
                             color: AppColors.textPrimary,
+                            fontSize: 14,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
                         const SizedBox(height: 8),
                         _SellerInfoLine(label: 'Name', value: sellerName),
                         if (_showHostelField)
-                          _SellerInfoLine(label: 'Hostel', value: sellerHostel),
-                        _SellerInfoLine(label: 'Course', value: sellerCourse),
                         _SellerInfoLine(label: 'Year', value: sellerYear),
                         _SellerInfoLine(label: 'Phone', value: sellerPhone),
                       ],
@@ -860,7 +858,7 @@ class _SellerInformationScreenState extends State<SellerInformationScreen> {
                             'Your information helps buyers connect with you easily. Details are visible only within your campus.',
                             style: TextStyle(
                               color: AppColors.textSecondary,
-                              fontSize: 11,
+                              fontSize: 12,
                             ),
                           ),
                         ),
@@ -961,7 +959,7 @@ class _PreviewBadge extends StatelessWidget {
         label,
         style: const TextStyle(
           color: AppColors.textPrimary,
-          fontSize: 11,
+          fontSize: 12,
           fontWeight: FontWeight.w600,
         ),
       ),

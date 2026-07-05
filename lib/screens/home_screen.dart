@@ -163,7 +163,10 @@ class _HomeScreenState extends State<HomeScreen> {
         productIds: rentProducts.map((product) => product.id).toList(),
       );
 
-      final rentedItems = [...rentProducts]..sort(
+      final rentedItems = rentProducts
+          .where((product) => (rentalCounts[product.id] ?? 0) > 0)
+          .toList()
+        ..sort(
           (a, b) =>
               (rentalCounts[b.id] ?? 0).compareTo(rentalCounts[a.id] ?? 0),
         );
@@ -172,7 +175,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
       setState(() {
         _rentalCountsByProduct = rentalCounts;
-        _topRentedItems = rentedItems.take(2).toList();
+        _topRentedItems = rentedItems.take(4).toList();
       });
     } catch (_) {
       if (!mounted) return;
@@ -385,7 +388,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       color: AppColors.onPrimary,
-                      fontSize: 19,
+                      fontSize: 18,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
@@ -535,7 +538,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     AppStrings.mostRentedItems,
                     style: TextStyle(
                       color: AppColors.textPrimary,
-                      fontSize: 22,
+                      fontSize: 18,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -560,30 +563,32 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     )
                   else
-                    SizedBox(
-                      height: 214,
-                      child: PageView.builder(
-                        controller: _rentedItemsController,
-                        padEnds: false,
-                        physics: const BouncingScrollPhysics(),
-                        itemCount: _topRentedItems.length,
-                        itemBuilder: (context, index) {
-                          final product = _topRentedItems[index];
-
-                          return Align(
-                            alignment: Alignment.center,
-                            child: SizedBox(
-                              width: 170,
-                              height: 214,
-                              child: _RentedItemCard(
-                                product: product,
-                                rentedCount:
-                                    _rentalCountsByProduct[product.id] ?? 0,
+                    Column(
+                      children: [
+                        for (int i = 0; i < _topRentedItems.length; i += 2) ...[
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: _RentedItemCard(
+                                  product: _topRentedItems[i],
+                                  rentedCount: _rentalCountsByProduct[_topRentedItems[i].id] ?? 0,
+                                ),
                               ),
-                            ),
-                          );
-                        },
-                      ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: (i + 1 < _topRentedItems.length)
+                                    ? _RentedItemCard(
+                                        product: _topRentedItems[i + 1],
+                                        rentedCount: _rentalCountsByProduct[_topRentedItems[i + 1].id] ?? 0,
+                                      )
+                                    : const SizedBox.shrink(),
+                              ),
+                            ],
+                          ),
+                          if (i + 2 < _topRentedItems.length) const SizedBox(height: 12),
+                        ],
+                      ],
                     ),
                 ],
               ),
@@ -645,7 +650,7 @@ class _HomeActionCard extends StatelessWidget {
                 label,
                 style: const TextStyle(
                   color: AppColors.textPrimary,
-                  fontSize: 16,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -690,7 +695,7 @@ class _RentedItemCard extends StatelessWidget {
               topRight: Radius.circular(16),
             ),
             child: SizedBox(
-              height: 160, // 🔥 FIXED HEIGHT (consistent cards)
+              height: 110, // 🔥 FIXED HEIGHT (consistent cards, prevented overflow)
               width: double.infinity,
               child: Image.network(
                 image,
@@ -719,7 +724,7 @@ class _RentedItemCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: AppColors.textPrimary,
-                    fontSize: 13, // ✅ thoda chota
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -728,7 +733,7 @@ class _RentedItemCard extends StatelessWidget {
                   'Rented $rentedCount times',
                   style: const TextStyle(
                     color: AppColors.textSecondary,
-                    fontSize: 11, // ✅ chota
+                    fontSize: 12,
                     fontWeight: FontWeight.w500,
                   ),
                 ),

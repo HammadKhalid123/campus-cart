@@ -811,7 +811,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                     overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(
                                       color: AppColors.textPrimary,
-                                      fontSize: 20,
+                                      fontSize: 18,
                                       fontWeight: FontWeight.w800,
                                     ),
                                   ),
@@ -829,7 +829,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                     _formatRupees(_itemPrice),
                                     style: const TextStyle(
                                       color: Color(0xFF2E8FA3),
-                                      fontSize: 28,
+                                      fontSize: 20,
                                       fontWeight: FontWeight.w800,
                                       height: 1,
                                     ),
@@ -865,7 +865,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                     'Choose Payment Method',
                     style: TextStyle(
                       color: AppColors.textPrimary,
-                      fontSize: 22,
+                      fontSize: 18,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
@@ -1019,7 +1019,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                     _paymentCtaText(),
                     style: const TextStyle(
                       fontWeight: FontWeight.w800,
-                      fontSize: 15,
+                      fontSize: 14,
                     ),
                   ),
           ),

@@ -4,6 +4,9 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
+import '../utils/app_constants.dart';
+import 'app_logger.dart';
+
 class InterstitialAdService {
   static InterstitialAd? _interstitialAd;
   static bool _isLoading = false;
@@ -29,10 +32,12 @@ class InterstitialAdService {
         onAdLoaded: (ad) {
           _interstitialAd = ad;
           _isLoading = false;
+          AppLogger.debug('Interstitial ad loaded successfully.');
         },
         onAdFailedToLoad: (error) {
           _interstitialAd = null;
           _isLoading = false;
+          AppLogger.warn('Interstitial ad failed to load', error);
         },
       ),
     );
@@ -55,9 +60,8 @@ class InterstitialAdService {
 
     final ad = _interstitialAd;
     if (ad == null) {
-      if (_adUnitId != null) {
-        preload(adUnitId: _adUnitId!);
-      }
+      _adUnitId ??= AppConstants.admobInterstitialAdUnitId;
+      preload(adUnitId: _adUnitId!);
       return;
     }
 

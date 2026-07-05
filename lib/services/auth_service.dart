@@ -1,22 +1,26 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:http/http.dart' as http;
 import '../models/user_model.dart';
+import 'api_client_service.dart';
+import 'app_logger.dart';
 import '../utils/app_constants.dart';
 import '../utils/password_crypto_service.dart';
+// Passwords should be sent to Firebase as plain text so Firebase can
+// securely handle hashing. Legacy encrypted-password handling is kept
+// as a fallback only when needed.
 
 Future<void> sendWelcomeEmail(String email, String name) async {
-  const serviceId = 'service_meadfzw';
-  const templateId = 'template_pqh585f';
-  const publicKey = 'uvAaxxQR9LNcMy-DU';
+  final serviceId = AppConstants.emailJsServiceId.trim();
+  final templateId = AppConstants.emailJsTemplateId.trim();
+  final publicKey = AppConstants.emailJsPublicKey.trim();
+  final privateKey = AppConstants.emailJsPrivateKey.trim();
 
   if (serviceId.isEmpty || templateId.isEmpty || publicKey.isEmpty) {
-    debugPrint('EmailJS config missing; email skipped.');
+    AppLogger.warn('EmailJS config missing; email skipped.');
     return;
   }
 
@@ -34,30 +38,29 @@ Future<void> sendWelcomeEmail(String email, String name) async {
   final payload = {
     'service_id': serviceId,
     'template_id': templateId,
-
-    // ✅ FIX: EmailJS strict mode requires accessToken instead of user_id
     'user_id': publicKey,
+    if (privateKey.isNotEmpty) 'accessToken': privateKey,
 
     'template_params': templateParams,
   };
 
   try {
-    final response = await http.post(
+    final response = await ApiClientService.instance.postJson(
       Uri.parse('https://api.emailjs.com/api/v1.0/email/send'),
+      data: payload,
       headers: {
         'Content-Type': 'application/json',
       },
-      body: jsonEncode(payload),
     );
 
-    if (response.statusCode < 200 || response.statusCode >= 300) {
-      debugPrint('EmailJS Error: ${response.statusCode} ${response.body}');
-      throw Exception('EmailJS failed: ${response.body}');
+    if ((response.statusCode ?? 0) < 200 || (response.statusCode ?? 0) >= 300) {
+      AppLogger.warn('EmailJS error: ${response.statusCode} ${response.data}');
+      throw Exception('EmailJS failed: ${response.data}');
     }
 
-    debugPrint('Email sent successfully to $normalizedEmail');
+    AppLogger.info('Email sent successfully to $normalizedEmail');
   } catch (e) {
-    debugPrint('Email sending failed: $e');
+    AppLogger.error('Email sending failed', e);
     rethrow;
   }
 }
@@ -86,18 +89,10 @@ class AuthService {
     required String password,
   }) async {
     try {
-      final encryptedPassword = PasswordCryptoService.encryptForAuth(password);
-
-      // Safety guard to ensure round-trip consistency before auth call.
-      final decryptedPassword =
-          PasswordCryptoService.decryptForAuth(encryptedPassword);
-      if (decryptedPassword != password) {
-        throw Exception('Password encryption/decryption validation failed.');
-      }
-
+      // Send raw password to Firebase. Firebase performs secure hashing.
       final userCredential = await _firebaseAuth.createUserWithEmailAndPassword(
         email: email,
-        password: encryptedPassword,
+        password: password,
       );
 
       return userCredential;
@@ -112,22 +107,31 @@ class AuthService {
     required String password,
   }) async {
     try {
-      final encryptedPassword = PasswordCryptoService.encryptForAuth(password);
-
       UserCredential userCredential;
 
       try {
+        // Try normal sign-in with raw password first (expected flow).
         userCredential = await _firebaseAuth.signInWithEmailAndPassword(
           email: email,
-          password: encryptedPassword,
+          password: password,
         );
       } on FirebaseAuthException catch (e) {
-        // Backward compatibility for users created before encryption rollout.
+        // Backward compatibility: if account was created with an encrypted
+        // password (legacy bug), attempt encrypted-password sign-in as a
+        // fallback when password is wrong.
         if (e.code == 'wrong-password' || e.code == 'invalid-credential') {
-          userCredential = await _firebaseAuth.signInWithEmailAndPassword(
-            email: email,
-            password: password,
-          );
+          try {
+            // Lazy use of PasswordCryptoService only for fallback path.
+            final encryptedPassword =
+                await Future.sync(() =>
+                    PasswordCryptoService.encryptForAuth(password));
+            userCredential = await _firebaseAuth.signInWithEmailAndPassword(
+              email: email,
+              password: encryptedPassword,
+            );
+          } catch (fallbackErr) {
+            rethrow;
+          }
         } else {
           rethrow;
         }

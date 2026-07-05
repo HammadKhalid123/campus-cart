@@ -34,11 +34,10 @@ class WriteThroughAiButton extends StatelessWidget {
             ),
       label: Text(
         isLoading ? 'Generating...' : AppStrings.writeThroughAi,
-        style: const TextStyle(
-          color: AppColors.primary,
-          fontWeight: FontWeight.w700,
-          fontSize: 12,
-        ),
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: AppColors.primary,
+              fontWeight: FontWeight.w700,
+            ),
       ),
       style: TextButton.styleFrom(
         padding: const EdgeInsets.symmetric(

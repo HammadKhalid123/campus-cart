@@ -10,7 +10,7 @@ class SectionLabel extends StatelessWidget {
   const SectionLabel({
     super.key,
     required this.text,
-    this.fontSize = 12,
+    this.fontSize = 14,
     this.fontWeight = FontWeight.w600,
   });
 
@@ -18,12 +18,12 @@ class SectionLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: TextStyle(
-        color: AppColors.textPrimary,
-        fontSize: fontSize,
-        fontWeight: fontWeight,
-        height: 1.2,
-      ),
+      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+            color: AppColors.textPrimary,
+            fontSize: fontSize,
+            fontWeight: fontWeight,
+            height: 1.2,
+          ),
     );
   }
 }

@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:encrypt/encrypt.dart';
 
-import '../utils/app_constants.dart';
+import 'secure_config_service.dart';
 
 class EncryptionService {
   // Use a symmetric AES key from AppConstants.passwordEncryptionKey.
@@ -13,40 +13,57 @@ class EncryptionService {
   static void _init() {
     if (_encrypter != null) return;
 
-    final keyStr = AppConstants.passwordEncryptionKey.trim();
+    final keyStr = SecureConfigService.passwordEncryptionKey;
     if (keyStr.isEmpty) {
       _encrypter = null;
       _iv = null;
       return;
     }
 
-    // Ensure 32-byte key (AES-256). Pad or truncate as needed.
-    final normalized = (keyStr + '0' * 32).substring(0, 32);
+    final normalized = keyStr.length >= 32
+        ? keyStr.substring(0, 32)
+        : keyStr.padRight(32, '0');
     final key = Key.fromUtf8(normalized);
-    _iv = IV.fromLength(16);
-    _encrypter = Encrypter(AES(key, mode: AESMode.cbc, padding: 'PKCS7'));
+    _iv = IV.fromSecureRandom(12);
+    _encrypter = Encrypter(AES(key, mode: AESMode.gcm));
   }
 
   static String encryptString(String plain) {
     _init();
-    if (_encrypter == null || _iv == null) return plain;
+    if (_encrypter == null) return plain;
 
     try {
-      final encrypted = _encrypter!.encrypt(plain, iv: _iv!);
-      return base64UrlEncode(encrypted.bytes);
+      final iv = IV.fromSecureRandom(12);
+      final encrypted = _encrypter!.encrypt(plain, iv: iv);
+      return '${base64UrlEncode(iv.bytes)}:${base64UrlEncode(encrypted.bytes)}';
     } catch (_) {
       return plain;
     }
   }
 
   static String decryptString(String cipherText) {
+    if (cipherText.startsWith('http://') || cipherText.startsWith('https://')) {
+      return cipherText;
+    }
+
     _init();
-    if (_encrypter == null || _iv == null) return cipherText;
+    if (_encrypter == null) return cipherText;
 
     try {
-      final bytes = base64Url.decode(cipherText);
-      final encrypted = Encrypted(bytes);
-      final decrypted = _encrypter!.decrypt(encrypted, iv: _iv!);
+      final parts = cipherText.split(':');
+      if (parts.length != 2) {
+        final bytes = base64Url.decode(cipherText);
+        final encrypted = Encrypted(bytes);
+        final decrypted = _encrypter!.decrypt(encrypted, iv: _iv ?? IV.fromSecureRandom(12));
+        return decrypted;
+      }
+
+      final ivBytes = base64Url.decode(parts[0]);
+      final cipherBytes = base64Url.decode(parts[1]);
+
+      final iv = IV(ivBytes);
+      final encrypted = Encrypted(cipherBytes);
+      final decrypted = _encrypter!.decrypt(encrypted, iv: iv);
       return decrypted;
     } catch (_) {
       return cipherText;

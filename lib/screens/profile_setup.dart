@@ -182,7 +182,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                             'Tell us about yourself!',
                             style: TextStyle(
                               color: AppColors.textPrimary,
-                              fontSize: 22,
+                              fontSize: 18,
                               fontWeight: FontWeight.w700,
                             ),
                           ),

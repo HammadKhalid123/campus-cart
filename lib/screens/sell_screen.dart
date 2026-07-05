@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../services/ai_description_service.dart';
+import '../services/permission_service.dart';
 import '../constants/app_strings.dart';
 import '../utils/app_colors.dart';
 import '../utils/app_constants.dart';
@@ -70,6 +71,9 @@ class _SellScreenState extends State<SellScreen> {
   // Pick images from gallery
   Future<void> _pickImages() async {
     try {
+      final allowed = await PermissionService.requestGalleryAccess(context);
+      if (!allowed) return;
+
       final pickedFiles = await _imagePicker.pickMultiImage(
         limit: _maxImages - _selectedImages.length,
       );
@@ -89,6 +93,9 @@ class _SellScreenState extends State<SellScreen> {
   // Pick single image from camera
   Future<void> _pickImageFromCamera() async {
     try {
+      final allowed = await PermissionService.requestCameraAccess(context);
+      if (!allowed) return;
+
       final pickedFile = await _imagePicker.pickImage(
         source: ImageSource.camera,
       );
@@ -119,6 +126,9 @@ class _SellScreenState extends State<SellScreen> {
         return;
       }
 
+      final allowed = await PermissionService.requestGalleryAccess(context);
+      if (!allowed) return;
+
       final pickedFile = await _imagePicker.pickVideo(
         source: ImageSource.gallery,
       );
@@ -139,6 +149,9 @@ class _SellScreenState extends State<SellScreen> {
         _showErrorSnackbar('Maximum $_maxVideos video allowed');
         return;
       }
+
+      final allowed = await PermissionService.requestCameraAccess(context);
+      if (!allowed) return;
 
       final pickedFile = await _imagePicker.pickVideo(
         source: ImageSource.camera,
@@ -556,7 +569,7 @@ class _SellScreenState extends State<SellScreen> {
                                     color: _selectedCondition == condition
                                         ? Colors.white
                                         : AppColors.textPrimary,
-                                    fontSize: 11,
+                                    fontSize: 12,
                                     fontWeight: FontWeight.w600,
                                   ),
                                   side: BorderSide(

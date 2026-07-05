@@ -274,7 +274,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                       AppStrings.verifyCampusAccount,
                       style: TextStyle(
                         color: AppColors.textPrimary,
-                        fontSize: 22,
+                        fontSize: 18,
                         fontWeight: FontWeight.w700,
                       ),
                       textAlign: TextAlign.center,
@@ -611,7 +611,7 @@ class _EmailSentScreenState extends State<EmailSentScreen> {
                   const Text(
                     AppStrings.verificationEmailSent,
                     style: TextStyle(
-                      fontSize: 22,
+                      fontSize: 18,
                       fontWeight: FontWeight.w700,
                       color: AppColors.textPrimary,
                     ),

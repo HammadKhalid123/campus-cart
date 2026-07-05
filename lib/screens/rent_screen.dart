@@ -1228,8 +1228,8 @@ class _RentScreenState extends State<RentScreen> {
                           ClipRRect(
                             borderRadius: BorderRadius.circular(12),
                             child: SizedBox(
-                              width: 140,
-                              height: 150,
+                              width: 110,
+                              height: 120,
                               child: Image.network(
                                 product.imageUrls.isNotEmpty
                                     ? product.imageUrls.first
@@ -1314,14 +1314,14 @@ class _RentScreenState extends State<RentScreen> {
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: AppColors.primary,
                                       foregroundColor: AppColors.onPrimary,
-                                      padding: const EdgeInsets.symmetric(vertical: 12),
+                                      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
                                       shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(18),
                                       ),
                                     ),
                                     child: Text(
                                       buttonText,
-                                      style: const TextStyle(fontWeight: FontWeight.w700),
+                                      style: const TextStyle(fontWeight: FontWeight.w600,  fontSize: 13),
                                     ),
                                   ),
                                 ),
@@ -1549,7 +1549,7 @@ class _RentScreenState extends State<RentScreen> {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           color: AppColors.textPrimary,
-                          fontSize: 17,
+                          fontSize: 18,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -1558,7 +1558,7 @@ class _RentScreenState extends State<RentScreen> {
                         request.category,
                         style: const TextStyle(
                           color: AppColors.textSecondary,
-                          fontSize: 13,
+                          fontSize: 12,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -1567,7 +1567,7 @@ class _RentScreenState extends State<RentScreen> {
                         'Rs. ${request.rentalPrice}/${request.rentalDuration}',
                         style: const TextStyle(
                           color: AppColors.textPrimary,
-                          fontSize: 15,
+                          fontSize: 14,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -1584,7 +1584,7 @@ class _RentScreenState extends State<RentScreen> {
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
                                 color: AppColors.textSecondary,
-                                fontSize: 13,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -1614,7 +1614,7 @@ class _RentScreenState extends State<RentScreen> {
                   'Requested on ${_formatDate(request.createdAt)}',
                   style: const TextStyle(
                     color: AppColors.textSecondary,
-                    fontSize: 11,
+                    fontSize: 12,
                   ),
                 ),
               ],

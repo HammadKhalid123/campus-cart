@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:http/http.dart' as http;
-
+import 'api_client_service.dart';
+import 'app_logger.dart';
 import '../utils/app_constants.dart';
 
 class AiDescriptionService {
@@ -117,23 +117,25 @@ class AiDescriptionService {
 
     for (int attempt = 0; attempt < 4; attempt++) {
       try {
-        final response = await http
-            .post(
-              uri,
-              headers: {'Content-Type': 'application/json'},
-              body: jsonEncode(payload),
-            )
-            .timeout(const Duration(seconds: 40));
+        final response = await ApiClientService.instance.postJson(
+          uri,
+          data: payload,
+          headers: {'Content-Type': 'application/json'},
+          maxAttempts: 1,
+        );
 
-        // ✅ SUCCESS
-        if (response.statusCode == 200) {
-          final body = jsonDecode(response.body);
+        if ((response.statusCode ?? 0) == 200) {
+          final rawBody = response.data;
+          final body = rawBody is Map<String, dynamic>
+              ? rawBody
+              : jsonDecode(rawBody.toString()) as Map<String, dynamic>;
 
           final text = body['candidates']?[0]?['content']?['parts']?[0]?['text'];
 
           if (text != null && text.toString().trim().isNotEmpty) {
             final generated = text.toString().trim();
             if (_isLowQualityOutput(generated)) {
+              AppLogger.warn('Gemini output too generic; using fallback text.');
               return _fallback(
                 itemName: itemName,
                 listingType: listingType,
@@ -149,14 +151,13 @@ class AiDescriptionService {
           }
         }
 
-        // 🔁 RETRY CONDITIONS
-        if (response.statusCode == 503 || response.statusCode == 429) {
+        final statusCode = response.statusCode ?? 0;
+        if (statusCode == 503 || statusCode == 429) {
           await Future.delayed(Duration(seconds: delay));
-          delay *= 2; // exponential backoff
+          delay *= 2;
           continue;
         }
 
-        // ❌ OTHER ERRORS
         break;
       } catch (_) {
         await Future.delayed(Duration(seconds: delay));
